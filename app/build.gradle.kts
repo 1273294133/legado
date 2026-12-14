@@ -98,8 +98,9 @@ android {
         versionName = version
         minSdk = 24
         targetSdk = 36
-        // 只保留主流密度, 其余密度由 Android 自动缩放; nodpi 覆盖 vector/9-patch 通用资源
-        resourceConfigurations += setOf("xxhdpi", "xhdpi", "nodpi")
+        // 注意: 不要在此收窄 resourceConfigurations (曾用 setOf("xxhdpi","xhdpi","nodpi"))。
+        // 收窄密度后 aapt2 link 会以 "Unable to make AAPT link command / ERROR: AAPT: (空消息)" 失败,
+        // 表现为 process*ReleaseResources 直接崩, 排查成本极高; 全密度打包只多约 1MB, 换稳定性值得。
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         base.archivesName.set("${name}_${version}")
 
