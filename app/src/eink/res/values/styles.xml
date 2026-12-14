@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  墨水屏专版窗口样式覆盖: 去掉系统窗口/Activity 转场动画。
+  墨水屏专版窗口样式覆盖: 去掉系统窗口/Activity 转场动画, 并把系统栏底色钉死为白。
   E-Ink 屏刷新一次约 100~300ms, 任何淡入淡出/滑动转场都会留下残影, 故整包一律无动画。
   同名资源在 flavor 层覆盖 main, 只需重声明 parent 与新增项。
+
+  系统栏几项显式声明 (不依赖 Base.AppTheme): values-v28 里 Base.AppTheme 被重声明,
+  只带 dialogCornerRadius, 父主题的 windowDrawsSystemBarBackgrounds / statusBarColor
+  在 API 28+ 会丢; 墨水屏必须保证状态栏区域是白的 + 深色图标, 否则白底上白图标看不见。
+  android:windowLightStatusBar 需 API 23+, 本工程 minSdk 24 故可直接写在 values/。
 -->
 <resources>
     <style name="AppTheme.Light" parent="Base.AppTheme">
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowBackground">@android:color/white</item>
         <item name="android:colorBackground">@android:color/white</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

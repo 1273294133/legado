@@ -554,10 +554,11 @@ internal fun BookshelfTopBarContainer(
 ) {
     val eInk = LocalEInk.current
     Box(
-        // 不涂背景, 颜色由页面容器/壁纸层统一管; 内容推到状态栏之下, eInk 不避让
+        // 不涂背景, 颜色由页面容器/壁纸层统一管; 内容推到状态栏之下。
+        // eInk 同样要避让: 状态栏是可见的, 不避让会让图标压在时间/信号栏下面且点不到。
         Modifier
             .fillMaxWidth()
-            .then(if (eInk) Modifier else Modifier.platformStatusBarPadding())
+            .then(Modifier.platformStatusBarPadding())
     ) {
         Row(
             Modifier

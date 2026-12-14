@@ -298,7 +298,7 @@ private fun HomeTopBar(
     onSelectTab: (Int) -> Unit,
 ) {
     val colors = AppTheme.colors
-    Box(Modifier.fillMaxWidth().then(if (eInk) Modifier else Modifier.platformStatusBarPadding())) {
+    Box(Modifier.fillMaxWidth().then(Modifier.platformStatusBarPadding())) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = DesignTokens.viewHeightXl).padding(start = DesignTokens.spacingLg),
             verticalAlignment = Alignment.CenterVertically,

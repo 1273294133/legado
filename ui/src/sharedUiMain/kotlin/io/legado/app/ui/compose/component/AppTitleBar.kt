@@ -84,10 +84,10 @@ fun AppTitleBar(
     val eInk = LocalEInk.current
     Box(
         // 不涂背景, 颜色由页面容器/壁纸层统一管; 背景先铺满 (含状态栏区) 的职责同层移交,
-        // 内容推到状态栏之下; eInk 不避让
+        // 内容推到状态栏之下。eInk 也要避让: 白底状态栏是可见的, 不避让会与系统栏重叠且点不到。
         modifier
             .fillMaxWidth()
-            .then(if (eInk) Modifier else Modifier.platformStatusBarPadding()),
+            .then(Modifier.platformStatusBarPadding()),
     ) {
         Row(
             Modifier

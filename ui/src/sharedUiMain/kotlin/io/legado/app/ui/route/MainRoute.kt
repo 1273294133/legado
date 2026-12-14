@@ -1480,7 +1480,7 @@ private fun MyTabContent(navigator: AppNavigator) {
 private fun MyTabTitleBar(onHelp: () -> Unit) {
     val colors = AppTheme.colors
     val eInk = LocalEInk.current
-    Box(Modifier.fillMaxWidth().then(if (eInk) Modifier else Modifier.platformStatusBarPadding())) {
+    Box(Modifier.fillMaxWidth().then(Modifier.platformStatusBarPadding())) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = DesignTokens.viewHeightMax).padding(start = DesignTokens.spacingLg),
             verticalAlignment = Alignment.CenterVertically,

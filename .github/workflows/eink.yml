@@ -18,7 +18,8 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  # 需要在 beta 预发布里覆盖上传墨水屏 APK
+  contents: write
 
 jobs:
   build:
@@ -59,3 +60,23 @@ jobs:
           path: apk/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      # 让墨水屏包也能从 Releases 直接下载: 覆盖上传到 Test Build 创建的 beta 预发布。
+      # beta 不存在 (例如首次跑) 就跳过, 不自己造 release。
+      - name: Upload to beta release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="${{ env.VERSION }}"
+          mkdir -p rel/
+          for f in apk/*.apk; do
+            n="$(basename "$f" .apk)"
+            [ "$n" = "all" ] && n="universal"
+            cp "$f" "rel/legado-eink-${n}-${V}.apk"
+          done
+          ls -lh rel/
+          if ! gh release view beta --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "beta 预发布尚不存在, 跳过 (先跑一次 Test Build 即可创建)"
+            exit 0
+          fi
+          gh release upload beta rel/*.apk --repo "$GITHUB_REPOSITORY" --clobber

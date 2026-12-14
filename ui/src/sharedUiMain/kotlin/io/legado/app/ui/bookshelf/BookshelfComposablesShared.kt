@@ -542,7 +542,7 @@ fun ShelfBooksContent(
 fun BookshelfTopBar(content: @Composable RowScope.() -> Unit) {
     val colors = AppTheme.colors
     val eInk = LocalEInk.current
-    Box(Modifier.fillMaxWidth().then(if (eInk) Modifier else Modifier.platformStatusBarPadding())) {
+    Box(Modifier.fillMaxWidth().then(Modifier.platformStatusBarPadding())) {
         Row(
             // 56dp 对照原 TitleBar/Toolbar minHeight=actionBarSize
             Modifier.fillMaxWidth().heightIn(min = DesignTokens.viewHeightMax),
