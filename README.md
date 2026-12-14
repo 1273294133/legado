@@ -14,7 +14,7 @@ Legado 是一款基于 Kotlin Multiplatform 构建的自由开源阅读应用，
 Linux）、iOS 和鸿蒙。
 </div>
 
-[![](https://img.shields.io/badge/-Contents:-696969.svg)](#contents) [![](https://img.shields.io/badge/-About-F5F5F5.svg)](#About-关于本仓库-) [![](https://img.shields.io/badge/-Platform-F5F5F5.svg)](#Platform-支持平台-) [![](https://img.shields.io/badge/-Function-F5F5F5.svg)](#Function-主要功能-) [![](https://img.shields.io/badge/-Download-F5F5F5.svg)](#Download-下载-) [![](https://img.shields.io/badge/-Community-F5F5F5.svg)](#Community-交流社区-) [![](https://img.shields.io/badge/-API-F5F5F5.svg)](#API-) [![](https://img.shields.io/badge/-Other-F5F5F5.svg)](#Other-其他-) [![](https://img.shields.io/badge/-Grateful-F5F5F5.svg)](#Grateful-感谢-) [![](https://img.shields.io/badge/-Interface-F5F5F5.svg)](#Interface-界面-)
+[![](https://img.shields.io/github/v/release/1273294133/legado?label=Release&color=blue)](https://github.com/1273294133/legado/releases/latest) [![](https://img.shields.io/badge/-Contents:-696969.svg)](#contents) [![](https://img.shields.io/badge/-About-F5F5F5.svg)](#About-关于本仓库-) [![](https://img.shields.io/badge/-Platform-F5F5F5.svg)](#Platform-支持平台-) [![](https://img.shields.io/badge/-Function-F5F5F5.svg)](#Function-主要功能-) [![](https://img.shields.io/badge/-Download-F5F5F5.svg)](#Download-下载-) [![](https://img.shields.io/badge/-Community-F5F5F5.svg)](#Community-交流社区-) [![](https://img.shields.io/badge/-API-F5F5F5.svg)](#API-) [![](https://img.shields.io/badge/-Other-F5F5F5.svg)](#Other-其他-) [![](https://img.shields.io/badge/-Grateful-F5F5F5.svg)](#Grateful-感谢-) [![](https://img.shields.io/badge/-Interface-F5F5F5.svg)](#Interface-界面-)
 
 >新用户？
 >
@@ -31,7 +31,8 @@ fork，随上游同步更新，主要用于自用构建、联调与功能试验�
 | 本仓库    | https://github.com/1273294133/legado                                                |
 | 上游重构版  | https://github.com/huajideshutiao/legado                                            |
 | 原版（Java） | https://github.com/gedoor/legado                                                    |
-| 构建流水线  | [Actions](https://github.com/1273294133/legado/actions) — 手动触发 `Test Build` 即可产出构建件 |
+| 构建流水线  | [Actions](https://github.com/1273294133/legado/actions)：`Test Build`（Android + 桌面三端）、`Build E-Ink`（墨水屏专版） |
+| 已发布产物  | [Releases](https://github.com/1273294133/legado/releases) — 每个版本挂全部安装包与 `SHA256SUMS.txt` |
 
 本 fork 相对原版的重点能力：
 
@@ -79,21 +80,37 @@ Legado 已基于 Kotlin Multiplatform (KMP) 重构，同一套代码覆盖以下
 
 # Download-下载 [![](https://img.shields.io/badge/-Download-F5F5F5.svg)](#Download-下载-)
 
-#### Android / 桌面端（Windows / macOS / Linux）
+#### 本仓库构建件（推荐）
 
-* 上游稳定版：[huajideshutiao/legado Releases](https://github.com/huajideshutiao/legado/releases/latest)
-* 本仓库构建件：[Actions](https://github.com/1273294133/legado/actions) → 运行 `Test Build` → 下载 Artifacts（未签名测试包）
+* [最新 Release](https://github.com/1273294133/legado/releases/latest) —— Android APK、墨水屏专版 APK、桌面三端安装包一次给齐，附 `SHA256SUMS.txt`
+* [Actions](https://github.com/1273294133/legado/actions) —— 每次构建的临时产物（Artifacts）
+
+| 产物                                       | 适用场景                                        |
+|------------------------------------------|---------------------------------------------|
+| `legado-android-arm64`                   | 绝大多数手机/平板（64 位，推荐）                          |
+| `legado-android-armv7`                   | 老设备（32 位 ARM）                               |
+| `legado-android-universal`               | 不确定架构时的通用包                                  |
+| `legado-eink-arm64` / `-armv7` / `-universal` | 墨水屏专版，可与上面的常规包同时安装                          |
+| `legado-*-coexist`                       | 需要和上游原版共存安装时使用（包名带 `.releaseA`）              |
+| `legado-desktop-*`                       | Windows MSI/便携包、macOS DMG、Linux DEB/RPM     |
+
+> 全部产物为 **debug 签名**，适合侧载；需要正式签名请配置 4 个 `RELEASE_*` secrets 后触发 `Test Build`。
+
+#### 上游稳定版
+
+* [huajideshutiao/legado Releases](https://github.com/huajideshutiao/legado/releases/latest)
 
 #### 墨水屏（E-Ink）专版
 
-| 项目     | 说明                                                             |
-|--------|----------------------------------------------------------------|
-| 包名     | `shutiao.reader.eink.release`，可与常规包同时安装，互不覆盖                      |
-| 名称     | 阅读·墨水屏                                                         |
-| 图标     | 纯黑白描边图标（白色底 + 黑色设备轮廓与文本行），无渐变、无阴影，黑白屏上无抖动                        |
-| 界面     | 启动即锁定 E-Ink 模式：白底黑字、黑色强调色、去掉封面模糊/呼吸光效/渐变滚动/转场动画，窗口转场也置空           |
-| 构建     | Actions → `Build E-Ink`，或本地 `./gradlew assembleEinkRelease`     |
-| 签名     | 未注入正式密钥时自动回落 debug 签名，侧载可用                                       |
+| 项目     | 说明                                                                 |
+|--------|--------------------------------------------------------------------|
+| 包名     | `shutiao.reader.eink.release`，可与常规包同时安装，互不覆盖                          |
+| 名称     | 阅读·墨水屏                                                             |
+| 图标     | 纯黑白描边图标（白色底 + 黑色设备轮廓与文本行），无渐变、无阴影，黑白屏上无抖动                            |
+| 界面     | 启动即锁定 E-Ink 模式：白底黑字、黑色强调色、去掉封面模糊/呼吸光效/渐变滚动/转场动画，窗口转场也置空               |
+| 下载     | [Releases](https://github.com/1273294133/legado/releases/latest) 里的 `legado-eink-*` |
+| 构建     | Actions → `Build E-Ink`，或本地 `./gradlew assembleEinkRelease`         |
+| 签名     | 未注入正式密钥时自动回落 debug 签名，侧载可用                                           |
 
 > 专版不会改动你已有的主题偏好在常规包里的值：E-Ink 在读取层强制生效，切回常规包仍是原来的主题设置。
 
