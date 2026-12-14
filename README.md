@@ -6,7 +6,7 @@
 </a>
 
 <div align="center">
-<img width="125" height="125" src="https://github.com/huajideshutiao/legado/raw/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="legado"/>  
+<img width="125" height="125" src="https://github.com/1273294133/legado/raw/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="legado"/>  
   
 Legado / 开源阅读
 <br>
@@ -14,12 +14,34 @@ Legado 是一款基于 Kotlin Multiplatform 构建的自由开源阅读应用，
 Linux）、iOS 和鸿蒙。
 </div>
 
-[![](https://img.shields.io/badge/-Contents:-696969.svg)](#contents) [![](https://img.shields.io/badge/-Platform-F5F5F5.svg)](#Platform-支持平台-) [![](https://img.shields.io/badge/-Function-F5F5F5.svg)](#Function-主要功能-) [![](https://img.shields.io/badge/-Download-F5F5F5.svg)](#Download-下载-) [![](https://img.shields.io/badge/-Community-F5F5F5.svg)](#Community-交流社区-) [![](https://img.shields.io/badge/-API-F5F5F5.svg)](#API-) [![](https://img.shields.io/badge/-Other-F5F5F5.svg)](#Other-其他-) [![](https://img.shields.io/badge/-Grateful-F5F5F5.svg)](#Grateful-感谢-) [![](https://img.shields.io/badge/-Interface-F5F5F5.svg)](#Interface-界面-)
+[![](https://img.shields.io/badge/-Contents:-696969.svg)](#contents) [![](https://img.shields.io/badge/-About-F5F5F5.svg)](#About-关于本仓库-) [![](https://img.shields.io/badge/-Platform-F5F5F5.svg)](#Platform-支持平台-) [![](https://img.shields.io/badge/-Function-F5F5F5.svg)](#Function-主要功能-) [![](https://img.shields.io/badge/-Download-F5F5F5.svg)](#Download-下载-) [![](https://img.shields.io/badge/-Community-F5F5F5.svg)](#Community-交流社区-) [![](https://img.shields.io/badge/-API-F5F5F5.svg)](#API-) [![](https://img.shields.io/badge/-Other-F5F5F5.svg)](#Other-其他-) [![](https://img.shields.io/badge/-Grateful-F5F5F5.svg)](#Grateful-感谢-) [![](https://img.shields.io/badge/-Interface-F5F5F5.svg)](#Interface-界面-)
 
 >新用户？
 >
 >软件不提供内容，需要您自己手动添加，例如导入书源等。
 >看看 [官方帮助文档](https://www.yuque.com/legado/wiki)，也许里面就有你要的答案。
+
+# About-关于本仓库 [![](https://img.shields.io/badge/-About-F5F5F5.svg)](#About-关于本仓库-)
+
+本仓库是 [huajideshutiao/legado](https://github.com/huajideshutiao/legado)（Legado 的 Kotlin Multiplatform 重构版）的个人
+fork，随上游同步更新，主要用于自用构建、联调与功能试验。原版为 [gedoor/legado](https://github.com/gedoor/legado)。
+
+| 项目     | 地址                                                                                  |
+|--------|-------------------------------------------------------------------------------------|
+| 本仓库    | https://github.com/1273294133/legado                                                |
+| 上游重构版  | https://github.com/huajideshutiao/legado                                            |
+| 原版（Java） | https://github.com/gedoor/legado                                                    |
+| 构建流水线  | [Actions](https://github.com/1273294133/legado/actions) — 手动触发 `Test Build` 即可产出构建件 |
+
+本 fork 相对原版的重点能力：
+
+* **多端同源**：Android、桌面端（Windows / macOS / Linux）、iOS、鸿蒙共用同一套 KMP 代码。
+* **TVBox 兼容层**：支持 spider jar、JS（drpy）等接口与 WebView 嗅探解析，接口格式沿用 FongMi / CatVod 生态。
+* **可选脚本运行时**：Python / Node.js 兼容包按需下载，安装前校验 GitHub 发布页的 SHA-256 摘要，校验失败即中止。
+* **隐私与安全**：不含统计埋点、设备指纹或第三方上报；网络请求只发生在你自行配置的书源、订阅源与 TVBox 接口之间。
+  动态代码（书源 JS、spider jar、兼容包）本身具备执行能力，请只导入可信来源。
+
+> 本仓库不发布正式发行版，构建产物请从 Actions 的 Artifacts 中获取；稳定版本请使用上游 Releases。
 
 # Platform-支持平台 [![](https://img.shields.io/badge/-Platform-F5F5F5.svg)](#Platform-支持平台-)
 
@@ -58,7 +80,8 @@ Legado 已基于 Kotlin Multiplatform (KMP) 重构，同一套代码覆盖以下
 
 #### Android / 桌面端（Windows / macOS / Linux）
 
-* [发行版（Releases）](https://github.com/huajideshutiao/legado/releases/latest)
+* 上游稳定版：[huajideshutiao/legado Releases](https://github.com/huajideshutiao/legado/releases/latest)
+* 本仓库构建件：[Actions](https://github.com/1273294133/legado/actions) → 运行 `Test Build` → 下载 Artifacts（未签名测试包）
 
 #### iOS / 鸿蒙（HarmonyOS）
 
