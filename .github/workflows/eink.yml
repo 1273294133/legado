@@ -61,9 +61,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # 让墨水屏包也能从 Releases 直接下载: 覆盖上传到 Test Build 创建的 beta 预发布。
-      # beta 不存在 (例如首次跑) 就跳过, 不自己造 release。
-      - name: Upload to beta release
+      # 让墨水屏包也能从 Releases 直接下载: 覆盖上传到独立的 `eink` 滚动预发布。
+      # 不能传 beta —— _publish.yml 每次都会删掉整个 beta release 重建, 上传上去会被冲掉。
+      - name: Upload to eink release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -75,8 +75,28 @@ jobs:
             cp "$f" "rel/legado-eink-${n}-${V}.apk"
           done
           ls -lh rel/
-          if ! gh release view beta --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "beta 预发布尚不存在, 跳过 (先跑一次 Test Build 即可创建)"
-            exit 0
+          if ! gh release view eink --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "## 墨水屏专版 · 滚动构建" > notes.md
+            echo "每次 Build E-Ink 成功后覆盖更新，文件名带构建版本号。" >> notes.md
+            gh release create eink --repo "$GITHUB_REPOSITORY" \
+              --title "墨水屏专版（滚动构建）" --prerelease -F notes.md
           fi
-          gh release upload beta rel/*.apk --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload eink rel/*.apk --repo "$GITHUB_REPOSITORY" --clobber
+          # 只留最近 2 个版本, 避免资产无限堆积 (3 个 abi × N 版本)
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          out = subprocess.run(
+              ["gh", "release", "view", "eink", "--repo", repo, "--json", "assets"],
+              capture_output=True, text=True, check=True,
+          ).stdout
+          pat = re.compile(r"-(\d+\.\d+\.\d+)\.apk$")
+          names = [a["name"] for a in json.loads(out)["assets"] if pat.search(a["name"])]
+          versions = sorted({pat.search(n).group(1) for n in names})
+          keep = set(versions[-2:])
+          for n in names:
+              if pat.search(n).group(1) not in keep:
+                  print("清理旧资产", n)
+                  subprocess.run(["gh", "release", "delete-asset", "eink", n,
+                                  "--repo", repo, "-y"], check=False)
+          PY

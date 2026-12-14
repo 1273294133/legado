@@ -108,7 +108,7 @@ Legado 已基于 Kotlin Multiplatform (KMP) 重构，同一套代码覆盖以下
 | 名称     | 阅读·墨水屏                                                             |
 | 图标     | 纯黑白描边图标（白色底 + 黑色设备轮廓与文本行），无渐变、无阴影，黑白屏上无抖动                            |
 | 界面     | 启动即锁定 E-Ink 模式：白底黑字、黑色强调色、去掉封面模糊/呼吸光效/渐变滚动/转场动画，窗口转场也置空               |
-| 下载     | [Releases](https://github.com/1273294133/legado/releases/latest) 里的 `legado-eink-*` |
+| 下载     | [Releases · eink](https://github.com/1273294133/legado/releases/tag/eink) —— 每次构建自动更新，保留最近两个版本 |
 | 构建     | Actions → `Build E-Ink`，或本地 `./gradlew assembleEinkRelease`         |
 | 签名     | 未注入正式密钥时自动回落 debug 签名，侧载可用                                           |
 
