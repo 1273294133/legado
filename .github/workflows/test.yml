@@ -256,7 +256,8 @@ jobs:
   publish:
     needs: [ prepare, build, desktop ]
     # !cancelled(): 桌面某一端挂了也要把已成功的产物发出去; Android 没出包则不发
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' && needs.prepare.outputs.sign == 'yes' }}
+    # 不再要求正式签名: 未配密钥时也把 debug 签名的产物发到 beta 预发布, 便于直接下载安装
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' }}
     permissions:
       contents: write
     uses: ./.github/workflows/_publish.yml
