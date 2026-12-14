@@ -59,7 +59,9 @@ jobs:
 
   build:
     needs: prepare
-    runs-on: ubuntu-latest
+    # 固定 24.04: ubuntu-latest 已滚动到 26.04, AGP 自带 aapt2 在其 glibc 上 link 阶段直接崩
+    # (只报 "ERROR: AAPT:" 空消息), compat-pack.yml 早已显式钉 24.04
+    runs-on: ubuntu-24.04
     # 发布收口到 publish job, 本 job 只需只读权限 (默认)
     env:
       product: app

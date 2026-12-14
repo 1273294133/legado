@@ -43,7 +43,8 @@ jobs:
   build:
     needs: prepare
     if: ${{ needs.prepare.outputs.sign && (github.event_name != 'workflow_dispatch' || inputs.mode == 'release') }}
-    runs-on: ubuntu-latest
+    # 同 test.yml: aapt2 在 ubuntu-26.04 上 link 崩溃, 钉 24.04
+    runs-on: ubuntu-24.04
     # 发布收口到 publish job, 本 job 只需只读权限 (默认)
     env:
       product: app
