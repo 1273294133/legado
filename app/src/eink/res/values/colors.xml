@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 墨水屏图标底色: 纯白, 保证黑白屏上不出现灰阶抖动 -->
+    <color name="ic_launcher_eink_bg">#FFFFFFFF</color>
+</resources>

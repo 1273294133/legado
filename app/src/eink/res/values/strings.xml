@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 墨水屏专版应用名: 与常规包并存安装时可区分 -->
+    <string name="app_name">Legado E-Ink</string>
+</resources>

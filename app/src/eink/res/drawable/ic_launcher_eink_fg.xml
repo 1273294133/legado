@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 墨水屏专版前景: 纯黑描边设备轮廓 + 三道文本行, 无渐变/阴影, 适配任意色深 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M34,24 L74,24 A8,8 0 0 1 82,32 L82,76 A8,8 0 0 1 74,84 L34,84 A8,8 0 0 1 26,76 L26,32 A8,8 0 0 1 34,24 Z"
+        android:strokeColor="#000000"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M38,40 L70,40 L70,47 L38,47 Z"
+        android:fillColor="#000000" />
+    <path
+        android:pathData="M38,53 L70,53 L70,60 L38,60 Z"
+        android:fillColor="#000000" />
+    <path
+        android:pathData="M38,66 L58,66 L58,73 L38,73 Z"
+        android:fillColor="#000000" />
+</vector>

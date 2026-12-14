@@ -40,6 +40,7 @@ jobs:
       version: ${{ steps.set-ver.outputs.version }}
       lanzou: ${{ steps.check.outputs.lanzou }}
       telegram: ${{ steps.check.outputs.telegram }}
+      sign: ${{ steps.check.outputs.sign }}
     steps:
       - id: set-ver
         run: |
@@ -49,9 +50,12 @@ jobs:
         env:
           LANZOU_ID: ${{ secrets.LANZOU_ID }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          RELEASE_KEY_STORE: ${{ secrets.RELEASE_KEY_STORE }}
         run: |
           [ -z "$LANZOU_ID" ] || echo "lanzou=yes" >> $GITHUB_OUTPUT
           [ -z "$BOT_TOKEN" ] || echo "telegram=yes" >> $GITHUB_OUTPUT
+          # fork/未配密钥时置空: 下面的签名步骤跳过, 构建回落 debug 签名, publish 也不发正式版
+          [ -z "$RELEASE_KEY_STORE" ] || echo "sign=yes" >> $GITHUB_OUTPUT
 
   build:
     needs: prepare
@@ -92,6 +96,10 @@ jobs:
           RS_KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
           RS_STORE_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
         run: |
+          if [ -z "$RS_FILE" ]; then
+            echo "::warning::未配置 RELEASE_KEY_STORE, 跳过正式签名 (gradle 回落 debug 签名)"
+            exit 0
+          fi
           echo "给apk增加签名"
           echo -e "\n" >> gradle.properties
           echo RELEASE_KEY_ALIAS="$RS_ALIAS" >> gradle.properties
@@ -246,7 +254,7 @@ jobs:
   publish:
     needs: [ prepare, build, desktop ]
     # !cancelled(): 桌面某一端挂了也要把已成功的产物发出去; Android 没出包则不发
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' && needs.prepare.outputs.sign == 'yes' }}
     permissions:
       contents: write
     uses: ./.github/workflows/_publish.yml

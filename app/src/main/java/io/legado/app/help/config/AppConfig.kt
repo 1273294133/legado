@@ -40,7 +40,12 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
     var clickActionBC by cachedIntPref(PreferKey.clickActionBC, 1)
     var clickActionBR by cachedIntPref(PreferKey.clickActionBR, 1)
 
-    val isEInkMode get() = themeMode == "3"
+    /**
+     * E-Ink 模式: 正常包由主题模式 (themeMode == "3") 决定;
+     * 墨水屏专版 (flavor eink) 恒为 true —— 短路在前, 用户即使把主题切到日间/夜间也保持黑白去动画,
+     * 且不写回 themeMode, 切回常规包时用户原设置不丢。
+     */
+    val isEInkMode get() = BuildConfig.EINK_VARIANT || themeMode == "3"
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         key ?: return
@@ -60,7 +65,8 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
     }
 
     var isNightTheme: Boolean
-        get() = when (themeMode) {
+        // 墨水屏专版恒为日间 (白底黑字), 不跟随系统深色, 避免系统夜间把窗口底色翻黑
+        get() = if (BuildConfig.EINK_VARIANT) false else when (themeMode) {
             "1" -> false
             "2" -> true
             "3" -> false

@@ -38,6 +38,7 @@ fork，随上游同步更新，主要用于自用构建、联调与功能试验�
 * **多端同源**：Android、桌面端（Windows / macOS / Linux）、iOS、鸿蒙共用同一套 KMP 代码。
 * **TVBox 兼容层**：支持 spider jar、JS（drpy）等接口与 WebView 嗅探解析，接口格式沿用 FongMi / CatVod 生态。
 * **可选脚本运行时**：Python / Node.js 兼容包按需下载，安装前校验 GitHub 发布页的 SHA-256 摘要，校验失败即中止。
+* **墨水屏专版**：独立 flavor `eink`，单独包名与黑白图标，启动即锁定 E-Ink 模式（详见下方章节）。
 * **隐私与安全**：不含统计埋点、设备指纹或第三方上报；网络请求只发生在你自行配置的书源、订阅源与 TVBox 接口之间。
   动态代码（书源 JS、spider jar、兼容包）本身具备执行能力，请只导入可信来源。
 
@@ -82,6 +83,23 @@ Legado 已基于 Kotlin Multiplatform (KMP) 重构，同一套代码覆盖以下
 
 * 上游稳定版：[huajideshutiao/legado Releases](https://github.com/huajideshutiao/legado/releases/latest)
 * 本仓库构建件：[Actions](https://github.com/1273294133/legado/actions) → 运行 `Test Build` → 下载 Artifacts（未签名测试包）
+
+#### 墨水屏（E-Ink）专版
+
+| 项目     | 说明                                                             |
+|--------|----------------------------------------------------------------|
+| 包名     | `shutiao.reader.eink.release`，可与常规包同时安装，互不覆盖                      |
+| 名称     | 阅读·墨水屏                                                         |
+| 图标     | 纯黑白描边图标（白色底 + 黑色设备轮廓与文本行），无渐变、无阴影，黑白屏上无抖动                        |
+| 界面     | 启动即锁定 E-Ink 模式：白底黑字、黑色强调色、去掉封面模糊/呼吸光效/渐变滚动/转场动画，窗口转场也置空           |
+| 构建     | Actions → `Build E-Ink`，或本地 `./gradlew assembleEinkRelease`     |
+| 签名     | 未注入正式密钥时自动回落 debug 签名，侧载可用                                       |
+
+> 专版不会改动你已有的主题偏好在常规包里的值：E-Ink 在读取层强制生效，切回常规包仍是原来的主题设置。
+
+<a href="#readme">
+    <img src="https://img.shields.io/badge/-返回顶部-orange.svg" alt="#" align="right">
+</a>
 
 #### iOS / 鸿蒙（HarmonyOS）
 

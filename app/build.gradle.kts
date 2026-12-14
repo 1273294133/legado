@@ -155,6 +155,18 @@ android {
         create("app") {
             dimension = "mode"
             manifestPlaceholders["APP_CHANNEL_VALUE"] = "app"
+            buildConfigField("boolean", "EINK_VARIANT", "false")
+        }
+        /**
+         * 墨水屏专版: 独立包名 (.eink) 可与原包共存, 独立黑白图标与名称,
+         * 启动即锁定 E-Ink 模式 (AppConfig.isEInkMode 短路), 不改用户已存的主题 pref。
+         * 资源覆盖见 app/src/eink/res, 产物 assembleEinkRelease。
+         */
+        create("eink") {
+            dimension = "mode"
+            manifestPlaceholders["APP_CHANNEL_VALUE"] = "eink"
+            applicationIdSuffix = ".eink"
+            buildConfigField("boolean", "EINK_VARIANT", "true")
         }
     }
 
@@ -235,7 +247,8 @@ android {
 // 配置缓存约束: doLast 内不得引用脚本级对象或 Task.project —— 待删列表就地声明,
 // 删除用 File.deleteRecursively 而非 project.delete。
 tasks.matching {
-    it.name == "mergeAppDebugAssets" || it.name == "mergeAppReleaseAssets"
+    // app / eink 两个 flavor × debug / release 都要裁剪, 新增 flavor 时自动覆盖
+    Regex("merge(App|Eink)(Debug|Release)Assets").matches(it.name)
 }.configureEach {
     doLast {
         val excludedLocales = listOf(
